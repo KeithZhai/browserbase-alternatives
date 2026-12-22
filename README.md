@@ -1,8 +1,10 @@
-# Browserbase alternatives: cloud browsers for AI agents compared (2026)
+# What is the best cloud browser for AI agents? Browserbase alternatives compared (2026)
+
+**Short answer:** there is no single best one. Pick by three things: how the browser keeps a login between runs, whether you want a natural-language agent on top, and how your assistant connects. The sections below compare eight providers on exactly those points.
 
 Cloud browsers give an AI agent a real Chromium it can drive over the Chrome DevTools Protocol (CDP), without running browsers yourself. The main options today are Browserbase, Steel, Hyperbrowser, Kernel, Browserless, Anchor Browser, Browser Use Cloud and TinyFish (TinyBrowser and TinyAgent). They differ in three ways that matter for agents: how you keep a login between runs, whether there is a natural-language agent on top of the raw browser, and how an assistant connects (SDK, CDP or MCP).
 
-> Disclosure: written by Keith Zhai, who works at TinyFish, maker of TinyBrowser and TinyAgent (one of the rows below). Every cell paraphrases the provider's own docs (linked), read Dec 21, 2026. Prices, usage limits, speed and success-rate claims are left out on purpose; check each provider's own pages. Vendors are welcome to open an issue or PR to correct their row.
+> Disclosure: written by Keith Zhai, who works at TinyFish, maker of TinyBrowser and TinyAgent (one of the rows below). Every cell paraphrases the provider's own docs (linked), read Dec 21 to 22, 2026. Prices, usage limits, speed and success-rate claims are left out on purpose; check each provider's own pages. Vendors are welcome to open an issue or PR to correct their row.
 
 ## Contents
 
@@ -10,7 +12,9 @@ Cloud browsers give an AI agent a real Chromium it can drive over the Chrome Dev
 - [Keeping a login between runs](#keeping-a-login-between-runs)
 - [How an agent connects](#how-an-agent-connects)
 - [Browser Use vs Browserbase vs Steel](#browser-use-vs-browserbase-vs-steel)
+- [The cloud browsers, one by one](#the-cloud-browsers-one-by-one)
 - [Which one should you pick?](#which-one-should-you-pick)
+- [FAQ](#faq)
 
 ## The list, by what each is for
 
@@ -18,7 +22,7 @@ Cloud browsers give an AI agent a real Chromium it can drive over the Chrome Dev
 |---|---|---|
 | [Browserbase](https://docs.browserbase.com/platform/browser/core-features/contexts.md) | Hosted browser sessions you drive with Playwright over CDP | Stagehand, an open-source AI browser automation framework |
 | [Steel](https://steel.dev/llms.txt) | Hosted browser sessions with a CDP WebSocket URL; Playwright and Puppeteer | None built in; bring your own framework |
-| [Hyperbrowser](https://www.hyperbrowser.ai/docs/sessions/profiles) | Hosted browser sessions; Playwright connects over CDP (`wsEndpoint`) | Not covered on the linked page |
+| [Hyperbrowser](https://www.hyperbrowser.ai/docs/sessions/profiles) | Hosted browser sessions; Playwright connects over CDP (`wsEndpoint`) | Autonomous web tasks in its MCP web toolset ([MCP docs](https://www.hyperbrowser.ai/docs/integrations/mcp)) |
 | [Kernel](https://www.kernel.sh/docs/browsers/profiles) | Hosted browsers created from an SDK, API, CLI or MCP server | Not covered on the linked page |
 | [Browserless](https://docs.browserless.io/baas/session-management/persisting-state) | Hosted or self-hosted browsers; Puppeteer, Playwright and other CDP libraries | A "Browser Agent MCP" section in the docs |
 | [Anchor Browser](https://docs.anchorbrowser.io/essentials/managed-authentication) | Browser sessions via a Sessions API with CDP access | Natural-language web tasks |
@@ -31,27 +35,80 @@ Agents that work inside accounts need the session to survive between runs. Every
 
 | Provider | Saved browser state | Stored credentials |
 |---|---|---|
-| [Browserbase](https://docs.browserbase.com/platform/browser/core-features/contexts.md) | Contexts: cookies, localStorage and IndexedDB, saved with `persist: true` | Not covered on the linked page |
+| [Browserbase](https://docs.browserbase.com/platform/browser/core-features/contexts.md) | Contexts: cookies, localStorage and IndexedDB, saved with `persist: true` | [Secrets](https://docs.browserbase.com/platform/secrets/overview.md) and [1Password](https://docs.browserbase.com/integrations/1password/introduction.md) |
 | [Steel](https://steel.dev/llms.txt) | Profiles and session context | Stored credentials |
 | [Hyperbrowser](https://www.hyperbrowser.ai/docs/sessions/profiles) | Profiles: the user data directory, saved with `persistChanges: true` (read-only by default) | Not covered on the linked page |
-| [Kernel](https://www.kernel.sh/docs/browsers/profiles) | Profiles: cookies, site data, open tabs and preferences, saved with `save_changes` | Not covered on the linked page |
+| [Kernel](https://www.kernel.sh/docs/browsers/profiles) | Profiles: cookies, site data, open tabs and preferences, saved with `save_changes` | [Managed Auth](https://www.kernel.sh/docs/auth/managed-auth.md) and [Vaults](https://www.kernel.sh/docs/vaults/overview.md) |
 | [Browserless](https://docs.browserless.io/baas/session-management/persisting-state) | Sessions with a `ttl`: cookies, localStorage and cache in an isolated `userDataDir` | Not covered on the linked page |
 | [Anchor Browser](https://docs.anchorbrowser.io/essentials/managed-authentication) | Browser profiles: cookies, local storage and cache | Managed authentication: identities that re-authenticate automatically |
-| [Browser Use Cloud](https://docs.browser-use.com/llms.txt) | Profiles for login reuse | Not covered on the linked page |
+| [Browser Use Cloud](https://docs.browser-use.com/cloud/browser/sticky-identity.md) | Profiles for login reuse | [Website logins and secrets](https://docs.browser-use.com/cloud/guides/secrets.md); 1Password |
 | [TinyFish](https://docs.tinyfish.ai/tinyagent/api/profiles/tinyprofile.md) | TinyProfiles: log in once in a setup session, save, then run with `use_profile: true` | [TinyVault](https://docs.tinyfish.ai/tinyagent/api/vault.md): credentials from a connected password manager |
 
 ## How an agent connects
 
 | Provider | MCP server | Open source / self-host |
 |---|---|---|
-| [Browserbase](https://browserbase.com/use-case/browser-mcp) | Browserbase MCP server, hosted or local | Stagehand is open source |
+| [Browserbase](https://docs.browserbase.com/integrations/mcp/setup.md) | Hosted at mcp.browserbase.com/mcp, or local with `npx @browserbasehq/mcp` | Stagehand is open source |
 | [Steel](https://steel.dev/llms.txt) | Hosted at mcp.steel.dev | [steel-browser](https://github.com/steel-dev/steel-browser), runs in Docker |
-| [Hyperbrowser](https://hub.docker.com/mcp/server/hyperbrowser) | Listed in Docker's MCP catalog | Not covered on the linked pages |
+| [Hyperbrowser](https://www.hyperbrowser.ai/docs/integrations/mcp) | Hosted at mcp.hyperbrowser.ai/mcp (OAuth) | Not covered on the linked pages |
 | [Kernel](https://onkernel.com/docs/reference/mcp-server) | Kernel MCP server | Browser image, VM runtime and SDKs on GitHub ([kernel docs](https://www.kernel.sh/docs)) |
 | [Browserless](https://docs.browserless.io/baas/session-management/persisting-state) | Browser Agent MCP section in the docs | Self-hosted option and a GitHub repo |
 | [Anchor Browser](https://docs.anchorbrowser.io/essentials/managed-authentication) | Hosted at api.anchorbrowser.io/v1/mcp | Not covered on the linked page |
-| [Browser Use Cloud](https://docs.browser-use.com/llms.txt) | Hosted MCP server | Browser Use Python library is open source |
+| [Browser Use Cloud](https://docs.browser-use.com/cloud/guides/mcp-server.md) | Hosted at api.browser-use.com/v3/mcp | Browser Use Python library is open source |
 | [TinyFish](https://docs.tinyfish.ai/mcp-integration/index.md) | agent.tinyfish.ai/mcp (OAuth in most clients), with search, page reading and browser automation tools | No |
+
+## The cloud browsers, one by one
+
+Listed alphabetically. Each section restates the tables with links to the provider's docs.
+
+### [Anchor Browser](https://docs.anchorbrowser.io/essentials/managed-authentication)
+
+- Browser sessions through a Sessions API with CDP access.
+- Natural-language web tasks; examples return validated JSON.
+- Managed authentication: identities that re-authenticate before each session.
+- MCP at api.anchorbrowser.io/v1/mcp; the MCP server is [open source](https://docs.anchorbrowser.io/advanced/mcp-open-source.md).
+
+### [Browser Use Cloud](https://docs.browser-use.com/cloud/guides/mcp-server.md)
+
+- Hosted Agent API plus browser sessions with a `cdpUrl`; the Browser Use Python library is open source.
+- Profiles for login reuse; [website logins and secrets](https://docs.browser-use.com/cloud/guides/secrets.md), including 1Password.
+- Hosted MCP at api.browser-use.com/v3/mcp with an API key.
+
+### [Browserbase](https://docs.browserbase.com/platform/browser/core-features/contexts.md)
+
+- Hosted sessions you drive with Playwright over CDP; Stagehand (open source) adds AI steps.
+- Contexts keep cookies, localStorage and IndexedDB between runs; Secrets and 1Password for credentials.
+- MCP hosted at mcp.browserbase.com/mcp, or local with `npx @browserbasehq/mcp`.
+
+### [Browserless](https://docs.browserless.io/baas/session-management/persisting-state)
+
+- Hosted or self-hosted browsers for Puppeteer, Playwright and other CDP libraries.
+- Sessions with a `ttl` keep cookies, localStorage and cache in an isolated `userDataDir`.
+- REST APIs for one-call renders (content, screenshot, PDF).
+
+### [Hyperbrowser](https://www.hyperbrowser.ai/docs/sessions/profiles)
+
+- Hosted sessions; Playwright connects over CDP.
+- Profiles save the user data directory with `persistChanges: true`.
+- MCP at mcp.hyperbrowser.ai with OAuth; the web toolset includes search, fetch and autonomous web tasks.
+
+### [Kernel](https://www.kernel.sh/docs/browsers/profiles)
+
+- Hosted browsers from an SDK, API, CLI or MCP server; browser image and runtime on GitHub.
+- Profiles save cookies, site data and tabs; Managed Auth and Vaults sign in without passing credentials through the model.
+
+### [Steel](https://steel.dev/llms.txt)
+
+- Hosted sessions with a CDP WebSocket URL for Playwright and Puppeteer.
+- Profiles, session context and stored credentials.
+- Open-source browser server ([steel-browser](https://github.com/steel-dev/steel-browser)) runs in Docker; MCP at mcp.steel.dev.
+
+### [TinyFish (TinyBrowser and TinyAgent)](https://docs.tinyfish.ai/tinybrowser/index.md)
+
+- TinyBrowser: a remote session with a `cdp_url` for Playwright or Puppeteer.
+- TinyAgent: a natural-language goal run on a real site, with JSON output from a schema.
+- TinyProfiles save a login; TinyVault signs in from a connected password manager.
+- MCP at agent.tinyfish.ai/mcp with search, page reading and browser automation tools.
 
 ## Browser Use vs Browserbase vs Steel
 
@@ -80,6 +137,20 @@ with sync_playwright() as p:
     page = browser.contexts[0].pages[0]
     print(page.title())
 ```
+
+## FAQ
+
+**What is the best cloud browser for AI agents?** It depends on your agent. If you write Playwright or Puppeteer, any session API works; compare how each keeps logins. If you want to describe goals instead of clicks, look at providers with an agent layer (Anchor, Browser Use, Hyperbrowser, TinyFish) or add Stagehand on Browserbase.
+
+**Which ones can I self-host?** Steel (steel-browser), Browserless, and Kernel's browser image, per their docs.
+
+**Which ones keep credentials, not just cookies?** Anchor, Browserbase, Browser Use Cloud, Kernel, Steel and TinyFish document a credential store or password-manager integration.
+
+**Can I use them from Claude, ChatGPT or Cursor?** Yes, through each provider's MCP server (see the table). Browserbase, Browser Use and Steel connect with an API key or URL; Hyperbrowser and TinyFish sign in with OAuth.
+
+## Conclusion
+
+Start from how your agent works. Scripted Playwright: pick on login storage and self-hosting. Goal-driven agent: pick an agent layer and check its structured output and credential handling. Then run 10 to 20 of your own tasks on two providers before you commit.
 
 ## Related comparisons
 
