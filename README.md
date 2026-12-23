@@ -90,6 +90,7 @@ Listed alphabetically. Each section restates the tables with links to the provid
 
 - Hosted sessions; Playwright connects over CDP.
 - Profiles save the user data directory with `persistChanges: true`.
+- [Credential fill](https://www.hyperbrowser.ai/docs/sessions/credentials.md) types stored logins and one-time codes into a form by name, from a vault or 1Password (public preview, on request).
 - MCP at mcp.hyperbrowser.ai with OAuth; the web toolset includes search, fetch and autonomous web tasks.
 
 ### [Kernel](https://www.kernel.sh/docs/browsers/profiles)
