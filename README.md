@@ -23,7 +23,7 @@ Cloud browsers give an AI agent a real Chromium it can drive over the Chrome Dev
 | [Browserbase](https://docs.browserbase.com/platform/browser/core-features/contexts.md) | Hosted browser sessions you drive with Playwright over CDP | Stagehand, an open-source AI browser automation framework |
 | [Steel](https://steel.dev/llms.txt) | Hosted browser sessions with a CDP WebSocket URL; Playwright and Puppeteer | None built in; bring your own framework |
 | [Hyperbrowser](https://www.hyperbrowser.ai/docs/sessions/profiles) | Hosted browser sessions; Playwright connects over CDP (`wsEndpoint`) | Autonomous web tasks in its MCP web toolset ([MCP docs](https://www.hyperbrowser.ai/docs/integrations/mcp)) |
-| [Kernel](https://www.kernel.sh/docs/browsers/profiles) | Hosted browsers created from an SDK, API, CLI or MCP server | Not covered on the linked page |
+| [Kernel](https://www.kernel.sh/docs/browsers/profiles) | Hosted browsers created from an SDK, API, CLI or MCP server | None built in: the docs pair it with the agent framework you already use ([Integrations](https://www.kernel.sh/docs/integrations/overview.md)) |
 | [Browserless](https://docs.browserless.io/baas/session-management/persisting-state) | Hosted or self-hosted browsers; Puppeteer, Playwright and other CDP libraries | A "Browser Agent MCP" section in the docs |
 | [Anchor Browser](https://docs.anchorbrowser.io/essentials/managed-authentication) | Browser sessions via a Sessions API with CDP access | Natural-language web tasks |
 | [Browser Use Cloud](https://docs.browser-use.com/llms.txt) | Browser sessions with a `cdpUrl` | Hosted Agent API; the open-source Browser Use Python library |
