@@ -40,7 +40,7 @@ Agents that work inside accounts need the session to survive between runs. Every
 | [Hyperbrowser](https://www.hyperbrowser.ai/docs/sessions/profiles) | Profiles: the user data directory, saved with `persistChanges: true` (read-only by default) | [Credential fill](https://www.hyperbrowser.ai/docs/sessions/credentials.md): stored usernames, passwords and one-time codes typed into the login form by name, values never returned to your code or the LLM; or fields read from [1Password](https://www.hyperbrowser.ai/docs/sandboxes/1password.md). Public preview, enabled for teams on request |
 | [Kernel](https://www.kernel.sh/docs/browsers/profiles) | Profiles: cookies, site data, open tabs and preferences, saved with `save_changes` | [Managed Auth](https://www.kernel.sh/docs/auth/managed-auth.md) and [Vaults](https://www.kernel.sh/docs/vaults/overview.md) |
 | [Browserless](https://docs.browserless.io/baas/session-management/persisting-state) | Sessions with a `ttl`: cookies, localStorage and cache in an isolated `userDataDir` | Not covered on the linked page |
-| [Anchor Browser](https://docs.anchorbrowser.io/essentials/managed-authentication) | Browser profiles: cookies, local storage and cache | Managed authentication: identities that re-authenticate automatically |
+| [Anchor Browser](https://docs.anchorbrowser.io/essentials/managed-authentication) | Browser profiles: cookies, local storage and cache | Managed authentication: identities that re-authenticate automatically; [secret values](https://docs.anchorbrowser.io/agentic-browser-control/secret-values.md) for agent tasks: typed at the moment of input, never sent to the model, optionally scoped to a domain |
 | [Browser Use Cloud](https://docs.browser-use.com/cloud/browser/sticky-identity.md) | Profiles for login reuse | [Website logins and secrets](https://docs.browser-use.com/cloud/guides/secrets.md); 1Password |
 | [TinyFish](https://docs.tinyfish.ai/tinyagent/api/profiles/tinyprofile.md) | TinyProfiles: log in once in a setup session, save, then run with `use_profile: true` | [TinyVault](https://docs.tinyfish.ai/tinyagent/api/vault.md): credentials from a connected password manager |
 
@@ -121,7 +121,7 @@ Listed alphabetically. Each section restates the tables with links to the provid
 
 - You already write Playwright or Puppeteer and want hosted browsers: any row works; compare how each saves logins (table 2) and whether you need to self-host (Steel, Browserless).
 - You want the agent to describe the goal, not the clicks: an agent layer (Browser Use, Anchor's tasks, Stagehand on Browserbase, or TinyAgent).
-- The agent must sign in to real accounts on its own: look for stored credentials (Anchor managed authentication, Steel credentials, TinyFish TinyVault), not only saved cookies.
+- The agent must sign in to real accounts on its own: look for stored credentials (Anchor managed authentication, Steel credentials, Hyperbrowser credential fill, TinyFish TinyVault), not only saved cookies.
 - Your agent lives in Claude, ChatGPT or Cursor: check the MCP column.
 
 Then run your own 10 to 20 real tasks on two candidates; sites behave differently.
@@ -145,7 +145,7 @@ with sync_playwright() as p:
 
 **Which ones can I self-host?** Steel (steel-browser), Browserless, and Kernel's browser image, per their docs.
 
-**Which ones keep credentials, not just cookies?** Anchor, Browserbase, Browser Use Cloud, Kernel, Steel and TinyFish document a credential store or password-manager integration.
+**Which ones keep credentials, not just cookies?** Anchor, Browserbase, Browser Use Cloud, Hyperbrowser, Kernel, Steel and TinyFish document a credential store or password-manager integration.
 
 **Can I use them from Claude, ChatGPT or Cursor?** Yes, through each provider's MCP server (see the table). Browserbase, Browser Use and Steel connect with an API key or URL; Hyperbrowser and TinyFish sign in with OAuth.
 
