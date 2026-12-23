@@ -35,7 +35,7 @@ Agents that work inside accounts need the session to survive between runs. Every
 
 | Provider | Saved browser state | Stored credentials |
 |---|---|---|
-| [Browserbase](https://docs.browserbase.com/platform/browser/core-features/contexts.md) | Contexts: cookies, localStorage and IndexedDB, saved with `persist: true` | [Secrets](https://docs.browserbase.com/platform/secrets/overview.md) and [1Password](https://docs.browserbase.com/integrations/1password/introduction.md) |
+| [Browserbase](https://docs.browserbase.com/platform/browser/core-features/contexts.md) | Contexts: cookies, localStorage and IndexedDB, saved with `persist: true` | [1Password Agentic Autofill](https://docs.browserbase.com/integrations/1password/agentic-autofill.md): the user approves in 1Password and the extension fills the login without returning values to your app; or the [1Password SDK](https://docs.browserbase.com/integrations/1password/introduction.md) in your own code. [Secrets](https://docs.browserbase.com/platform/secrets/overview.md) are for Browserbase Functions |
 | [Steel](https://steel.dev/llms.txt) | [Profiles](https://steel.dev/docs/logins/profiles.md) and [session context](https://steel.dev/docs/logins/session-context.md) | [Credentials](https://steel.dev/docs/logins/credentials.md): a stored username, password and optional one-time password secret, filled into the sign-in form by a session created with `credentials`; never returned to your code or agent |
 | [Hyperbrowser](https://www.hyperbrowser.ai/docs/sessions/profiles) | Profiles: the user data directory, saved with `persistChanges: true` (read-only by default) | [Credential fill](https://www.hyperbrowser.ai/docs/sessions/credentials.md): stored usernames, passwords and one-time codes typed into the login form by name, values never returned to your code or the LLM; or fields read from [1Password](https://www.hyperbrowser.ai/docs/sandboxes/1password.md). Public preview, enabled for teams on request |
 | [Kernel](https://www.kernel.sh/docs/browsers/profiles) | Profiles: cookies, site data, open tabs and preferences, saved with `save_changes` | [Managed Auth](https://www.kernel.sh/docs/auth/managed-auth.md) and [Vaults](https://www.kernel.sh/docs/vaults/overview.md) |
@@ -77,7 +77,7 @@ Listed alphabetically. Each section restates the tables with links to the provid
 ### [Browserbase](https://docs.browserbase.com/platform/browser/core-features/contexts.md)
 
 - Hosted sessions you drive with Playwright over CDP; Stagehand (open source) adds AI steps.
-- Contexts keep cookies, localStorage and IndexedDB between runs; Secrets and 1Password for credentials.
+- Contexts keep cookies, localStorage and IndexedDB between runs; 1Password (Agentic Autofill, or its SDK in your code) for credentials. Browserbase Secrets are for Functions.
 - MCP hosted at mcp.browserbase.com/mcp, or local with `npx @browserbasehq/mcp`.
 
 ### [Browserless](https://docs.browserless.io/baas/session-management/persisting-state)
